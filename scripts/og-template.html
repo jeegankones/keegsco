@@ -11,28 +11,16 @@
     -->
     <style>
       @font-face {
-        font-family: 'Archivo';
-        src: url('../node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2')
+        font-family: 'Besley';
+        src: url('../node_modules/@fontsource-variable/besley/files/besley-latin-wght-normal.woff2')
           format('woff2-variations');
-        font-weight: 100 900;
-        font-style: normal;
+        font-weight: 400 900;
       }
       @font-face {
-        font-family: 'JetBrains Mono';
-        src: url('../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')
+        font-family: 'Albert Sans';
+        src: url('../node_modules/@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2')
           format('woff2-variations');
-        font-weight: 100 800;
-        font-style: normal;
-      }
-
-      /* Mirrors the design tokens in src/styles/global.css. */
-      :root {
-        --void: #0b0b0c;
-        --ink: #f2f0eb;
-        --muted: #8a8a85;
-        --faint: #56564f;
-        --hairline: rgba(242, 240, 235, 0.1);
-        --accent: #e4ff3a;
+        font-weight: 100 900;
       }
 
       * {
@@ -41,144 +29,56 @@
         box-sizing: border-box;
       }
 
-      html,
+      /* Colors mirror the design tokens in src/styles/global.css. */
       body {
+        position: relative;
         width: 1200px;
         height: 630px;
-      }
-
-      body {
-        background-color: var(--void);
-        /* The same whisper of grain the site uses, so the void has depth. */
-        background-image: radial-gradient(
-          circle at 50% -10%,
-          rgba(242, 240, 235, 0.045),
-          transparent 60%
-        );
-        color: var(--ink);
-        font-family: 'Archivo', sans-serif;
-        font-feature-settings: 'ss01', 'cv01';
-        -webkit-font-smoothing: antialiased;
+        padding: 56px 72px 64px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 64px 72px;
+        color: #fbe6cd;
+        font-family: 'Albert Sans', sans-serif;
+        font-size: 28px;
+        font-weight: 600;
+        -webkit-font-smoothing: antialiased;
+        background:
+          radial-gradient(
+            900px 720px at 92% 8%,
+            #f7a13c 0,
+            #e2652c 26%,
+            #a3352b 50%,
+            #5a211f 72%,
+            transparent 100%
+          ),
+          #2c1714;
       }
 
-      .label {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 17px;
-        font-weight: 500;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
-      /* ---- Meta strip -------------------------------------------------- */
-      .meta {
-        display: grid;
-        grid-template-columns: repeat(12, 1fr);
-        column-gap: 24px;
-        border-top: 1px solid var(--hairline);
-        padding-top: 18px;
-      }
-      .meta span:nth-child(1) {
-        grid-column: span 4;
-        color: var(--ink);
-      }
-      .meta span:nth-child(2) {
-        grid-column: span 4;
-        color: var(--faint);
-      }
-      .meta span:nth-child(3) {
-        grid-column: 10 / span 3;
-        text-align: right;
-        color: var(--faint);
-      }
-
-      /* ---- Name + statement -------------------------------------------- */
-      .body {
-        flex: 1;
-        display: grid;
-        grid-template-columns: repeat(12, 1fr);
-        column-gap: 24px;
-        align-content: center;
-        align-items: flex-end;
+      body::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url('../src/assets/grain.svg');
+        opacity: 0.2;
+        mix-blend-mode: overlay;
       }
 
       h1 {
-        grid-column: span 8;
-        font-size: 152px;
-        font-weight: 600;
-        text-transform: uppercase;
-        line-height: 0.82;
-        letter-spacing: -0.03em;
-      }
-
-      .statement {
-        grid-column: 9 / span 4;
-        font-size: 22px;
-        line-height: 1.35;
-        color: var(--muted);
-        padding-bottom: 12px;
-      }
-
-      .accent {
-        color: var(--accent);
-      }
-
-      /* ---- Footer ------------------------------------------------------ */
-      .foot {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border-top: 1px solid var(--hairline);
-        padding-top: 20px;
-      }
-      .wordmark {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 19px;
+        margin-bottom: 36px;
+        font-family: 'Besley', serif;
+        font-size: 184px;
         font-weight: 500;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--ink);
-      }
-      .status {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 999px;
-        background: var(--accent);
+        line-height: 0.92;
+        letter-spacing: -0.04em;
       }
     </style>
   </head>
   <body>
-    <div class="meta">
-      <span class="label">Software Engineer</span>
-      <span class="label">Design &amp; Systems</span>
-      <span class="label">Est. 2018</span>
-    </div>
-
-    <div class="body">
-      <h1>
-        Keegan<br />Jones<span class="accent">.</span>
-      </h1>
-      <p class="statement">
-        Engineering and design as one craft &mdash; a curated set of the things
-        I&rsquo;ve most enjoyed making.
-      </p>
-    </div>
-
-    <div class="foot">
-      <span class="wordmark">keegs<span class="accent">.</span>co</span>
-      <span class="status">
-        <span class="dot"></span>
-        <span class="label">Open to work</span>
-      </span>
+    <p>keegs.co</p>
+    <div>
+      <h1>Keegan<br />Jones</h1>
+      <p>Software Engineer</p>
     </div>
   </body>
 </html>

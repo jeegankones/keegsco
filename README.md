@@ -1,7 +1,8 @@
 # keegs.co
 
 Personal portfolio of Keegan Jones, a curated set of favorite software
-projects. Built as a Swiss-typographic, content-first static site.
+projects. Built as a content-first static site. The visual system is documented
+in [DESIGN.md](DESIGN.md).
 
 ## Stack
 
@@ -10,9 +11,9 @@ projects. Built as a Swiss-typographic, content-first static site.
   the page stays instant.
 - **[Tailwind CSS v4](https://tailwindcss.com)** via the `@tailwindcss/vite`
   plugin. Design tokens live in `src/styles/global.css` under `@theme`.
-- **Type**: [Archivo](https://fonts.google.com/specimen/Archivo) (grotesque
-  voice) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/) (machine-facing
-  metadata), self-hosted via Fontsource.
+- **Type**: [Besley](https://fonts.google.com/specimen/Besley) for headings and
+  [Albert Sans](https://fonts.google.com/specimen/Albert+Sans) for everything
+  else, self-hosted via Fontsource.
 - **Deploy**: [Vercel](https://vercel.com) (static output, auto-detected, no
   adapter needed).
 
@@ -61,40 +62,41 @@ Tests already run on PRs. To also block a *production deploy* until they pass:
 
 ```
 src/
+  assets/              # app icons, film grain
   content/
     projects/          # one markdown file per curated project
   content.config.ts    # projects collection schema (Zod)
   components/
-    ProjectRow.astro   # a numbered work-list row
+    ProjectCard.astro  # a project panel that links out
+    Arrow.astro        # the outbound-link arrow
   layouts/Base.astro   # <head>, fonts, SEO meta
   pages/index.astro    # the single-page composition
   styles/global.css    # design tokens + base + utilities
 tests/                 # Playwright end-to-end tests
-public/K.svg           # favicon
+public/favicon.svg     # favicon
 .github/workflows/     # CI (build + E2E on PRs and pushes to master)
 ```
 
 ## Adding a project
 
-Create a new file in `src/content/projects/`. The `index` field controls both
-display order and the printed `01 / 02` marker.
+Create a new file in `src/content/projects/`. The `index` field controls display
+order, and the first project gets the large panel with its `icon`. The panel's
+button reads "Visit <domain>" for a `live` link and "View on GitHub" for a
+`repo` link; `live` wins when both are set.
 
 ```markdown
 ---
 index: 1
 title: My Project
 tagline: One crisp line about what it is.
-year: "2024"
 role: Author
 tags: ['TypeScript', 'CLI']
-status: live        # live | wip | archived
+icon: ../../assets/my-project.png   # optional
 repo: https://github.com/jeegankones/my-project
 ---
 
 Optional longer description in the body.
 ```
-
-Delete the three `example-*.md` placeholders once real projects are in.
 
 ## Growth path: live GitHub stats
 
@@ -106,7 +108,7 @@ restructuring:
 2. In `content.config.ts`, swap the glob loader entry (or add a small custom
    loader) to fetch `stars` / `forks` / `language` from the GitHub REST API at
    build time.
-3. Render the numbers in `ProjectRow.astro`.
+3. Render the numbers in `ProjectCard.astro`.
 
 ## Deploy to Vercel
 

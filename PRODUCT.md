@@ -50,16 +50,16 @@ the argument, and it is what keeps a low-maintenance site honest.
 ## Operating Context
 
 - A single page at `keegs.co`, read start to finish in one pass. Masthead,
-  hero statement, numbered work list, contact, colophon.
+  hero statement, project panels, contact, colophon.
 - Visitors arrive sideways: from a package registry or marketplace listing, a
   GitHub profile, a repo README, or a link in someone else's project. Rarely
   from a résumé, effectively never from a direct share by Keegan.
 - Sessions are short and verification-shaped. The name, the fact that real
   projects exist, and a way to reach a human are the payload.
 - The work list is data-driven: one markdown file per project in
-  `src/content/projects/`, ordered by an `index` field that also prints as the
-  `01 / 02` marker beside each row.
-- Outbound paths are the project repos on GitHub and two contact links
+  `src/content/projects/`, ordered by an `index` field. The first project gets
+  the large panel.
+- Outbound paths are each project's site or GitHub repo and two contact links
   (GitHub `@jeegankones`, email `keegs112@gmail.com`).
 
 ## Capabilities and Constraints
@@ -70,12 +70,13 @@ output with no adapter. Vercel Analytics and Speed Insights are installed.
 
 **Content model.** The `projects` collection
 ([src/content.config.ts](src/content.config.ts)) defines: `index`, `featured`,
-`title`, `tagline`, `year`, optional `role`, `tags`, `status`
-(`live | wip | archived`), optional `repo` and `live` URLs, and an optional
-`stats` block. Only `featured` projects render.
+`title`, `tagline`, optional `role`, `tags`, optional `icon`, optional `repo`
+and `live` URLs, and an optional `stats` block. Only `featured` projects render.
 
 **Constraints future work must preserve:**
 
+- **No project status or years.** Some projects are active and some are not, and
+  the site does not say which.
 - **Nothing that decays.** The site may sit untouched for long stretches by
   design. Avoid claims with a shelf life — availability status, "last updated"
   stamps, date-stamped activity, counts that need hand-maintenance. A stale
@@ -98,8 +99,6 @@ new routes. There are no project detail pages and no writing section planned.
 
 - Whether employment history appears on the site at all, and in what form. The
   material exists but is not in the repository and has no committed placement.
-- All three current projects are `status: wip`. None is marked `live`. No
-  project carries a `live:` URL.
 - `stats.live` is `false` everywhere. Live GitHub numbers (stars, forks,
   language, fetched at build time) are a designed-for but unbuilt additive
   path, documented in the README. Note this would be a live signal that cannot
@@ -111,18 +110,20 @@ new routes. There are no project detail pages and no writing section planned.
 - **Voice:** first person, terse, plain. No hype, no superlatives, no
   growth-marketing register. Project taglines are a single crisp sentence
   stating what the thing is. The existing copy is the voice reference.
-- **Assets:** `public/K.svg` (favicon) is the only brand asset in the
+- **Assets:** `public/favicon.svg` (favicon) is the only brand asset in the
   repository. There is no logotype file, no photography, and no illustration.
-- Professional practice dates from 2018; the hero meta strip prints
-  "Est. 2018" and the footer year is derived at build time.
+- Professional practice dates from 2018. The footer year is derived at build
+  time.
 
 ## Evidence on Hand
 
 **Real and usable:**
 
-- Three public GitHub repositories, browsable today:
-  [restpad](https://github.com/jeegankones/restpad) (offline REST client for VS
-  Code, drop-in compatible with REST Client `.http` files),
+- [Takeup](https://takeupapp.com), an iPad and Mac app that sorts the shots on a
+  camera card and copies only the keepers to a NAS or folder. It is not open
+  source, so it links to its website and never to GitHub. Its app icon is in
+  `src/assets/`.
+- Two public GitHub repositories, browsable today:
   [cairn](https://github.com/jeegankones/cairn) (cross-platform airport-lounge
   travel app; Turborepo monorepo pairing Next.js with Expo over shared tRPC and
   Postgres), and
@@ -135,8 +136,8 @@ new routes. There are no project detail pages and no writing section planned.
 
 **Absent — must never be fabricated:**
 
-- No screenshots, screen recordings, product imagery, or live demo URLs for any
-  project.
+- No screenshots, screen recordings, or product imagery for any project beyond
+  Takeup's app icon.
 - No testimonials, references, or quotes.
 - No metrics: no star counts, download numbers, user counts, or benchmarks.
 - No press, case studies, or named clients.
@@ -156,8 +157,8 @@ are out of bounds.
 3. **The site is the portfolio piece.** Its own construction, performance, and
    detail are the corroborating evidence for the claim it makes.
 4. **Say only what is true, and only what stays true.** Every claim traces to a
-   real repository or a real fact, and survives six months of neglect. Three
-   `wip` projects presented honestly beat a padded portfolio; no claim about
+   real project or a real fact, and survives six months of neglect. Three
+   projects presented honestly beat a padded portfolio; no claim about
    availability, recency, or momentum that the site cannot keep.
 5. **Low maintenance is a feature.** This is a placeholder that must stay
    credible without upkeep. Prefer signals derived from content or build over
@@ -170,13 +171,11 @@ are out of bounds.
 No external standard was stated as a contractual requirement. The following are
 commitments already present in the implementation and must be preserved:
 
-- All three ink tiers (`--color-ink`, `--color-muted`, `--color-faint`) clear
-  WCAG AA against the page ground: 17.3:1, 7.5:1, and 4.8:1. Contrast is a
-  spec on these tokens, not a matter of taste — retoning any of them requires
-  re-measuring, since the tertiary tier's 4.5:1 floor is what sets the
-  spacing of the tier above it.
-- `prefers-reduced-motion: reduce` disables the staggered entrance animation,
-  the masthead status pulse, and smooth scrolling.
+- All text clears WCAG AA, including where it sits on a glow. Contrast is a spec
+  on the color tokens, not a matter of taste: retoning one, or moving a glow,
+  requires re-measuring the rendered page.
+- `prefers-reduced-motion: reduce` disables hover transitions and smooth
+  scrolling.
 - A visible `:focus-visible` outline on all interactive elements.
 - Semantic landmarks and a tested heading hierarchy.
 - Mobile viewport coverage in the E2E suite alongside desktop.

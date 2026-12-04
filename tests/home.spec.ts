@@ -40,22 +40,22 @@ test.describe('homepage', () => {
       page.getByRole('heading', { name: 'Selected Work' })
     ).toBeVisible();
 
-    const rows = page.getByTestId('project-row');
-    const rowCount = await rows.count();
-    expect(rowCount).toBeGreaterThan(0);
+    const cards = page.getByTestId('project-card');
+    const cardCount = await cards.count();
+    expect(cardCount).toBeGreaterThan(0);
 
-    // The "[ NN ]" marker must agree with the number of rows actually rendered.
+    // The printed count must agree with the number of cards actually rendered.
     const printed = await page
       .getByTestId('project-count')
       .getAttribute('data-count');
-    expect(Number(printed)).toBe(rowCount);
+    expect(Number(printed)).toBe(cardCount);
   });
 
-  test('every project row that links out has a valid, safe href', async ({
+  test('every project card that links out has a valid, safe href', async ({
     page,
   }) => {
     await page.goto('/');
-    const links = page.locator('a[data-testid="project-row"]');
+    const links = page.locator('a[data-testid="project-card"]');
     const count = await links.count();
 
     for (let i = 0; i < count; i++) {

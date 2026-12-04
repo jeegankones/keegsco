@@ -3,10 +3,8 @@ index: 2
 featured: true
 title: Cairn
 tagline: A cross-platform travel app for discovering airport lounges, built as a full-stack TypeScript monorepo.
-year: "2025"
 role: Author
 tags: ['TypeScript', 'Next.js', 'Expo', 'Monorepo']
-status: wip
 repo: https://github.com/jeegankones/cairn
 ---
 

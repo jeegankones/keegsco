@@ -10,22 +10,21 @@ import { glob } from 'astro/loaders';
  */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     // Ordering & curation
-    index: z.number(), // display order + the printed 01 / 02 marker
+    index: z.number(), // display order; the first project gets the large panel
     featured: z.boolean().default(true),
 
     // Identity
     title: z.string(),
     tagline: z.string(), // one crisp line: what it is
-    year: z.string(), // e.g. "2024" or "2023 to now"
     role: z.string().optional(), // "Author", "Maintainer", "Contributor"
 
     // Signals
     tags: z.array(z.string()).default([]), // stack / domain chips
-    status: z.enum(['live', 'wip', 'archived']).default('live'),
+    icon: image().optional(), // app icon, shown on the large panel
 
-    // Links
+    // Links. `live` wins when a project has both.
     repo: z.string().url().optional(),
     live: z.string().url().optional(),
 
