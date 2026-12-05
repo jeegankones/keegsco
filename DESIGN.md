@@ -76,8 +76,8 @@ Sans for everything else. Sentence case, no tracked capitals, no monospace.
 ## Layout
 
 One page. The first project spans the full width with its app icon; the rest sit
-two to a row. Everything stacks below 48rem, where the top glow widens so the
-dark header text stays legible.
+two to a row. Everything stacks below 48rem, where the top glow
+shrinks into the right corner, behind the nav and clear of the name.
 
 ## Elevation & Depth
 

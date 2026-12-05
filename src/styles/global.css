@@ -46,14 +46,14 @@
     font-family: var(--font-sans);
     font-size: 1.125rem;
     line-height: 1.55;
-    /* On phones the glow spans the full width so the dark header text stays
-     * legible from edge to edge. */
+    /* On phones the glow is sized around the nav: bright behind
+     * its dark links, dim by the time it reaches the site name or the h1. */
     background:
       radial-gradient(
-        max(58rem, 238vw) 27rem at 92% 2rem,
+        calc(26rem + 12vw) 20rem at 100% 1rem,
         var(--color-glow-1) 0,
-        #ec7a30 30%,
-        var(--color-glow-3) 50%,
+        var(--color-glow-2) 37%,
+        var(--color-glow-3) 52%,
         var(--color-glow-4) 72%,
         transparent 100%
       ),

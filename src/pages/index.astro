@@ -13,7 +13,7 @@ const year = String(new Date().getFullYear());
 
 <Base>
   <header class="gutter flex justify-between py-7 font-semibold">
-    <a href="/" class="text-link text-ground md:text-ink">keegs.co</a>
+    <a href="/" class="text-link">keegs.co</a>
     <nav class="flex gap-8 text-ground">
       <a href="#work" class="text-link">Work</a>
       <a href="#contact" class="text-link">Contact</a>
@@ -22,7 +22,7 @@ const year = String(new Date().getFullYear());
 
   <main>
     <section
-      class="gutter flex flex-col justify-end pt-44 pb-12 md:min-h-[min(48rem,calc(100vh-5rem))] md:pt-32 md:pb-20"
+      class="gutter flex flex-col justify-end pt-24 pb-16 md:pt-36 md:min-h-[min(48rem,calc(100vh-5rem))] md:pb-24"
     >
       <h1 class="font-display text-mega leading-[0.92] font-medium tracking-[-0.04em]">
         Keegan<br />Jones
@@ -30,14 +30,15 @@ const year = String(new Date().getFullYear());
       <div class="mt-11 grid gap-x-12 gap-y-3 md:grid-cols-[1fr_2fr]">
         <p class="text-xl font-semibold">Software Engineer</p>
         <p class="max-w-[36rem] text-[1.375rem] leading-[1.45] text-pretty">
-          I build software with an eye for how it looks and how it holds up. To
-          me, engineering and design are one craft. This is a small, curated set
-          of the things I&rsquo;ve most enjoyed making.
+          I build software around the things I love. Right now that&rsquo;s
+          mostly photography and travel, so I&rsquo;ve made an app for sorting
+          photos and a couple of tools for planning trips. I write my software
+          to be thoughtful, dependable, and nice to use.
         </p>
       </div>
     </section>
 
-    <section id="work" class="gutter py-12 md:pt-16 md:pb-20">
+    <section id="work" class="gutter pt-10 pb-12 md:pt-16 md:pb-20">
       <div class="mb-7 flex items-baseline justify-between">
         <h2 class="font-display text-[2rem] leading-tight font-medium">Selected Work</h2>
         <span
@@ -49,7 +50,7 @@ const year = String(new Date().getFullYear());
         </span>
       </div>
 
-      <div class="grid gap-5 md:grid-cols-2">
+      <div class="grid gap-7 md:grid-cols-2 md:gap-8">
         {
           projects.map(({ data }, i) => (
             <ProjectCard

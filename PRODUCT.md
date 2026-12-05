@@ -42,8 +42,10 @@ Proof of personhood, backed by proof of craft. Anyone can publish a landing
 page asserting they are real; the argument here is that the site's own
 construction is corroborating evidence.
 
-The stated claim, in Keegan's own copy, is that engineering and design are one
-craft: "I build software with an eye for how it looks and how it holds up."
+The stated claim, in Keegan's own copy, is personal first: "I build software
+around the things I love." Craft follows from that: "I write my software to be
+thoughtful, dependable, and nice to use." The hobbies are hobbies; the copy
+never presents photography or travel as a profession.
 Curation is the second half of the position — showing few things well is itself
 the argument, and it is what keeps a low-maintenance site honest.
 
